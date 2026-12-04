@@ -1,0 +1,31 @@
+{% load portfolio_tags %}
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <p class="availability availability--{{ profile.availability }}">
+        <span class="availability__dot" aria-hidden="true"></span>
+        {{ profile.get_availability_display }}
+      </p>
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__hello">Hi, I'm</span>
+        {{ profile.display_name }}
+      </h1>
+      <p class="hero__headline">{{ profile.headline }}</p>
+      <p class="hero__typed" aria-live="off">
+        <span class="hero__typed-prefix">Currently building:</span>
+        <span class="typed" data-typed="{{ profile.roles|join:'|' }}">{{ profile.roles.0 }}</span><span class="typed__cursor" aria-hidden="true"></span>
+      </p>
+      <p class="hero__summary">{{ profile.summary }}</p>
+      <div class="hero__actions">
+        <a class="btn btn-primary" href="#projects">View projects</a>
+        <a class="btn btn-ghost" href="{{ profile.resume_link }}">Download resume</a>
+        <a class="btn btn-text" href="#contact">Get in touch</a>
+      </div>
+      <p class="hero__note">{{ profile.availability_note }}</p>
+    </div>
+
+    {% if site.enable_pipeline_hero %}
+      {% include "profiles/partials/pipeline.html" %}
+    {% endif %}
+  </div>
+</section>

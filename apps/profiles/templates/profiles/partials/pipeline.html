@@ -1,0 +1,41 @@
+<figure class="pipeline" id="pipeline" aria-label="Animated diagram of a data pipeline: collect, clean, store and serve">
+  <svg class="pipeline__svg" viewBox="0 0 520 420" role="img" aria-hidden="true">
+    <defs>
+      <linearGradient id="pipe-gradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="hsl(var(--accent-hue) 90% 62%)"/>
+        <stop offset="1" stop-color="hsl(calc(var(--accent-hue) + 60) 85% 66%)"/>
+      </linearGradient>
+    </defs>
+
+    <path id="pipe-path" class="pipeline__track"
+          d="M70 70 C 200 70, 200 170, 260 170 S 330 250, 450 250 S 330 350, 260 350"/>
+    <path class="pipeline__track pipeline__track--flow"
+          d="M70 70 C 200 70, 200 170, 260 170 S 330 250, 450 250 S 330 350, 260 350"/>
+
+    <g class="pipeline__node" data-step="0" transform="translate(70 70)">
+      <rect x="-54" y="-26" width="108" height="52" rx="12"/>
+      <text y="-3" class="pipeline__label">Collect</text>
+      <text y="14" class="pipeline__sub">scrape · api</text>
+    </g>
+    <g class="pipeline__node" data-step="1" transform="translate(260 170)">
+      <rect x="-54" y="-26" width="108" height="52" rx="12"/>
+      <text y="-3" class="pipeline__label">Clean</text>
+      <text y="14" class="pipeline__sub">pandas</text>
+    </g>
+    <g class="pipeline__node" data-step="2" transform="translate(450 250)">
+      <rect x="-54" y="-26" width="108" height="52" rx="12"/>
+      <text y="-3" class="pipeline__label">Store</text>
+      <text y="14" class="pipeline__sub">postgres</text>
+    </g>
+    <g class="pipeline__node" data-step="3" transform="translate(260 350)">
+      <rect x="-54" y="-26" width="108" height="52" rx="12"/>
+      <text y="-3" class="pipeline__label">Serve</text>
+      <text y="14" class="pipeline__sub">django · charts</text>
+    </g>
+
+    <g id="pipe-packets"></g>
+  </svg>
+  <figcaption class="pipeline__caption">
+    <span class="pipeline__counter" id="pipe-counter">0</span> sample records processed
+  </figcaption>
+</figure>

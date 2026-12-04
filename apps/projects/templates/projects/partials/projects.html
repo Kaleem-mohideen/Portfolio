@@ -1,0 +1,28 @@
+{% load portfolio_tags %}
+<section class="section projects" id="projects">
+  <div class="container">
+    {% section_heading "Projects" "Selected work across web, automation, data and machine learning." %}
+
+    {% if project_categories %}
+    <div class="filter-bar reveal" role="group" aria-label="Filter projects by category" data-filter-bar>
+      <button class="filter-btn is-active" type="button" data-filter="all">All</button>
+      {% for value, label in project_categories %}
+        <button class="filter-btn" type="button" data-filter="{{ value }}">{{ label }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="projects__grid" data-project-grid>
+      {% for project in projects %}
+        {% include "projects/partials/card.html" %}
+      {% empty %}
+        <p class="empty-state">No projects published yet.</p>
+      {% endfor %}
+    </div>
+    <p class="empty-state is-hidden" data-filter-empty>No projects in this category yet.</p>
+
+    <div class="section-footer reveal">
+      <a class="btn btn-ghost" href="{% url 'projects:list' %}">Browse every project</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Testimonials slider
+   ========================================================================== */
+.slider { max-width: 760px; }
+
+.slider__track { position: relative; display: grid; }
+
+.quote {
+  grid-area: 1 / 1;
+  margin: 0;
+  padding: var(--space-7);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(16px);
+  transition: opacity var(--duration) var(--ease), transform var(--duration) var(--ease), visibility var(--duration);
+}
+
+.quote.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.quote blockquote {
+  margin: 0 0 var(--space-5);
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.quote__stars {
+  margin: 0 0 var(--space-4);
+  color: #fbbf24;
+  letter-spacing: 3px;
+}
+
+.quote figcaption strong { display: block; }
+.quote figcaption span { color: var(--text-muted); font-size: 0.92rem; }
+
+.slider__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-top: var(--space-4);
+}
+
+.slider__dots { display: flex; gap: var(--space-2); }
+
+.slider__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  border: 0;
+  background: var(--border-strong);
+  transition: background-color var(--duration-fast), transform var(--duration-fast);
+}
+
+.slider__dot.is-active { background: var(--accent); transform: scale(1.3); }

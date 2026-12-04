@@ -1,0 +1,27 @@
+{% load portfolio_tags %}
+{% if testimonials %}
+<section class="section testimonials" id="testimonials">
+  <div class="container">
+    {% section_heading "Kind words" "Sample feedback shown to illustrate the layout." %}
+    <div class="slider reveal" data-slider>
+      <div class="slider__track">
+        {% for item in testimonials %}
+          <figure class="quote{% if forloop.first %} is-active{% endif %}">
+            <blockquote>{{ item.quote }}</blockquote>
+            <p class="quote__stars" aria-label="Rated {{ item.rating }} out of 5">{{ item.rating|stars }}</p>
+            <figcaption>
+              <strong>{{ item.author_name }}</strong>
+              <span>{{ item.author_role }}{% if item.company %}, {{ item.company }}{% endif %}</span>
+            </figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+      <div class="slider__controls">
+        <button class="icon-btn" type="button" data-slider-prev aria-label="Previous testimonial">‹</button>
+        <div class="slider__dots" data-slider-dots></div>
+        <button class="icon-btn" type="button" data-slider-next aria-label="Next testimonial">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}

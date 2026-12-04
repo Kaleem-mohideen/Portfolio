@@ -1,0 +1,37 @@
+{% load portfolio_tags %}
+<section class="section skills" id="skills">
+  <div class="container">
+    {% section_heading "Skills" "Proficiency is self-assessed; years show hands-on use." %}
+
+    <div class="skills__tabs" role="tablist" aria-label="Skill categories" data-skill-tabs>
+      {% for category in skill_categories %}
+        <button class="skill-tab{% if forloop.first %} is-active{% endif %}" type="button" role="tab"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                data-target="skill-panel-{{ category.pk }}">
+          <span aria-hidden="true">{{ category.icon }}</span> {{ category.name }}
+        </button>
+      {% endfor %}
+    </div>
+
+    {% for category in skill_categories %}
+      <div class="skill-panel{% if forloop.first %} is-active{% endif %}" id="skill-panel-{{ category.pk }}" role="tabpanel"{% if not forloop.first %} hidden{% endif %}>
+        {% if category.description %}<p class="skill-panel__intro">{{ category.description }}</p>{% endif %}
+        <ul class="skill-list">
+          {% for skill in category.skills.all %}
+            <li class="skill">
+              <div class="skill__row">
+                <span class="skill__name">{{ skill.name }}</span>
+                <span class="skill__meta">{{ skill.level_label }} · {{ skill.years }} yr{{ skill.years|pluralize }}</span>
+              </div>
+              <div class="skill__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ skill.proficiency }}" aria-label="{{ skill.name }} proficiency">
+                <span class="skill__fill" data-level="{{ skill.proficiency }}"></span>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    {% empty %}
+      <p class="empty-state">No skills added yet.</p>
+    {% endfor %}
+  </div>
+</section>

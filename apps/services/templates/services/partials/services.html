@@ -1,0 +1,22 @@
+{% load portfolio_tags %}
+<section class="section services" id="services">
+  <div class="container">
+    {% section_heading "What I can build for you" "Typical engagements, from a single script to a full platform." %}
+    <div class="services__grid">
+      {% for service in services %}
+        <article class="service-card reveal">
+          <span class="service-card__icon" aria-hidden="true">{{ service.icon }}</span>
+          <h3>{{ service.title }}</h3>
+          <p>{{ service.description }}</p>
+          {% if service.feature_list %}
+            <ul class="service-card__features">
+              {% for feature in service.feature_list %}<li>{{ feature }}</li>{% endfor %}
+            </ul>
+          {% endif %}
+        </article>
+      {% empty %}
+        <p class="empty-state">No services added yet. Add some in the admin under Services.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>

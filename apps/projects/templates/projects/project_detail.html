@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}{{ project.title }} | {{ site.site_title }}{% endblock %}
+{% block meta_description %}{{ project.summary }}{% endblock %}
+{% block og_title %}{{ project.title }}{% endblock %}
+{% block og_description %}{{ project.summary }}{% endblock %}
+
+{% block content %}
+<article class="section page-top project-detail">
+  <div class="container narrow-wide">
+    <a class="back-link" href="{% url 'projects:list' %}">All projects</a>
+
+    <header class="project-detail__header">
+      <p class="project-card__category">{{ project.get_category_display }} · {{ project.get_status_display }}</p>
+      <h1>{{ project.title }}</h1>
+      <p class="lead">{{ project.summary }}</p>
+      <div class="project-detail__links">
+        {% if project.live_url %}<a class="btn btn-primary" href="{{ project.live_url }}">Live demo</a>{% endif %}
+        {% if project.source_url %}<a class="btn btn-ghost" href="{{ project.source_url }}">Source code</a>{% endif %}
+      </div>
+    </header>
+
+    <div class="project-detail__cover">
+      {% if project.cover_image %}
+        <img src="{{ project.cover_image.url }}" alt="{{ project.title }} preview">
+      {% else %}
+        <span class="project-card__icon project-card__icon--large">{{ project.icon }}</span>
+      {% endif %}
+    </div>
+
+    <div class="project-detail__layout">
+      <div class="prose">
+        {% for paragraph in project.description_paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+
+        {% if project.highlights.all %}
+          <h2>Highlights</h2>
+          <ul class="check-list">
+            {% for item in project.highlights.all %}<li>{{ item.text }}</li>{% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if project.images.all %}
+          <h2>Gallery</h2>
+          <div class="gallery">
+            {% for image in project.images.all %}
+              <figure>
+                <img src="{{ image.image.url }}" alt="{{ image.caption|default:project.title }}" loading="lazy">
+                {% if image.caption %}<figcaption>{{ image.caption }}</figcaption>{% endif %}
+              </figure>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </div>
+
+      <aside class="project-detail__aside">
+        <h2>Built with</h2>
+        <ul class="tag-list">
+          {% for tech in project.technologies.all %}<li class="tag">{{ tech.name }}</li>{% endfor %}
+        </ul>
+        {% if project.completed_on %}
+          <h2>Completed</h2>
+          <p>{{ project.completed_on|date:"F Y" }}</p>
+        {% endif %}
+      </aside>
+    </div>
+
+    {% if related_projects %}
+      <section class="related">
+        <h2>Related projects</h2>
+        <div class="projects__grid">
+          {% for project in related_projects %}{% include "projects/partials/card.html" %}{% endfor %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
+</article>
+{% endblock %}

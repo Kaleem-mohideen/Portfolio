@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Projects | {{ site.site_title }}{% endblock %}
+{% block content %}
+<section class="section page-top">
+  <div class="container">
+    <header class="section-heading">
+      <h1>All projects</h1>
+      <p>Everything in the portfolio, filterable by category.</p>
+    </header>
+
+    <div class="filter-bar" role="navigation" aria-label="Project categories">
+      <a class="filter-btn{% if not active_category %} is-active{% endif %}" href="{% url 'projects:list' %}">All</a>
+      {% for value, label in project_categories %}
+        <a class="filter-btn{% if active_category == value %} is-active{% endif %}" href="?category={{ value }}">{{ label }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="projects__grid">
+      {% for project in projects %}
+        {% include "projects/partials/card.html" %}
+      {% empty %}
+        <p class="empty-state">No projects match this category.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

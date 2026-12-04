@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Placeholder link | {{ site.site_title }}{% endblock %}
+{% block content %}
+<section class="page-state">
+  <div class="container narrow">
+    <p class="state-code">Sample link</p>
+    <h1>{{ link_name }}</h1>
+    <p class="lead">
+      This link is a placeholder. In a real portfolio it would open the
+      destination you configure in the admin panel.
+    </p>
+    <ul class="check-list">
+      <li>Open the admin at <code>/admin/</code></li>
+      <li>Edit the link in its section (profile, project, certificate...)</li>
+      <li>Replace this address with your real URL</li>
+    </ul>
+    <a class="btn btn-primary" href="{% url 'core:home' %}">Back to the portfolio</a>
+  </div>
+</section>
+{% endblock %}

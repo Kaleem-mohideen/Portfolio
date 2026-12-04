@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Responsive rules, loaded last so they win over the section stylesheets
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .hero__grid { grid-template-columns: 1fr; }
+  .pipeline { max-width: 520px; margin-inline: auto; }
+  .about__grid { grid-template-columns: 1fr; }
+  .education__grid { grid-template-columns: 1fr; }
+  .contact__grid { grid-template-columns: 1fr; }
+  .project-detail__layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 860px) {
+  :root { --navbar-height: 60px; }
+
+  .section { padding-block: var(--space-8); }
+
+  .nav-toggle { display: inline-flex; }
+
+  .nav {
+    position: fixed;
+    inset: var(--navbar-height) 0 auto 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-4) var(--space-5) var(--space-5);
+    transform: translateY(-110%);
+    opacity: 0;
+    visibility: hidden;
+    transition: transform var(--duration) var(--ease), opacity var(--duration) var(--ease), visibility var(--duration);
+  }
+
+  .nav.is-open {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav__list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .nav__link {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+  }
+
+  .nav__link.is-active::after { display: none; }
+
+  .footer__inner { grid-template-columns: 1fr; }
+
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .timeline { padding-left: var(--space-5); }
+  .job__header { flex-direction: column; }
+  .job__meta { text-align: left; }
+}
+
+@media (max-width: 560px) {
+  .container { padding-inline: var(--space-4); }
+  .hero { padding-top: var(--space-7); }
+  .hero__actions .btn { flex: 1 1 100%; }
+  .contact-form { grid-template-columns: 1fr; padding: var(--space-5); }
+  .cursor-glow { display: none; }
+  .toast-region { left: var(--space-4); right: var(--space-4); max-width: none; }
+  .slider__controls { justify-content: space-between; }
+}
+
+@media (hover: none) {
+  .cursor-glow { display: none; }
+}
+
+@media print {
+  .navbar, .sample-notice, .to-top, .cursor-glow, .toast-region, .contact { display: none !important; }
+  body { background: #fff; color: #000; }
+  .js .reveal { opacity: 1; transform: none; }
+}

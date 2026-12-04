@@ -1,0 +1,78 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en" data-theme="{{ site.default_theme }}" style="--accent-hue: {{ site.accent_hue }};">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.site_title }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ site.meta_description }}{% endblock %}">
+  <meta name="theme-color" content="#0f1624">
+  <meta property="og:title" content="{% block og_title %}{{ site.site_title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site.meta_description }}{% endblock %}">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1624'/%3E%3Cpath d='M9 22V10h7a4 4 0 010 8h-4' stroke='%2338bdf8' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{% static 'core/css/variables.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/layout.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/components.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/animations.css' %}">
+  <link rel="stylesheet" href="{% static 'profiles/css/profiles.css' %}">
+  <link rel="stylesheet" href="{% static 'services/css/services.css' %}">
+  <link rel="stylesheet" href="{% static 'experience/css/experience.css' %}">
+  <link rel="stylesheet" href="{% static 'projects/css/projects.css' %}">
+  <link rel="stylesheet" href="{% static 'skills/css/skills.css' %}">
+  <link rel="stylesheet" href="{% static 'education/css/education.css' %}">
+  <link rel="stylesheet" href="{% static 'testimonials/css/testimonials.css' %}">
+  <link rel="stylesheet" href="{% static 'blog/css/blog.css' %}">
+  <link rel="stylesheet" href="{% static 'contact/css/contact.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/responsive.css' %}">
+  {% block extra_css %}{% endblock %}
+  <script>
+    /* Apply the saved theme before first paint to avoid a flash. */
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        if (saved) { document.documentElement.setAttribute("data-theme", saved); }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body class="{% block body_class %}{% endblock %}"
+      data-cursor-glow="{{ site.enable_cursor_glow|yesno:'true,false' }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% if site.show_placeholder_notice %}
+    {% include "core/partials/notice.html" %}
+  {% endif %}
+  {% include "core/partials/navbar.html" %}
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "core/partials/footer.html" %}
+  {% include "core/partials/messages.html" %}
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+  <button class="to-top" id="to-top" type="button" aria-label="Back to top">↑</button>
+
+  <script src="{% static 'core/js/utils.js' %}"></script>
+  <script src="{% static 'core/js/theme.js' %}"></script>
+  <script src="{% static 'core/js/nav.js' %}"></script>
+  <script src="{% static 'core/js/reveal.js' %}"></script>
+  <script src="{% static 'core/js/toast.js' %}"></script>
+  <script src="{% static 'core/js/cursor.js' %}"></script>
+  <script src="{% static 'profiles/js/typed.js' %}"></script>
+  <script src="{% static 'profiles/js/counters.js' %}"></script>
+  <script src="{% static 'profiles/js/pipeline.js' %}"></script>
+  <script src="{% static 'projects/js/filter.js' %}"></script>
+  <script src="{% static 'skills/js/skills.js' %}"></script>
+  <script src="{% static 'experience/js/timeline.js' %}"></script>
+  <script src="{% static 'testimonials/js/slider.js' %}"></script>
+  <script src="{% static 'contact/js/contact.js' %}"></script>
+  <script src="{% static 'core/js/main.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

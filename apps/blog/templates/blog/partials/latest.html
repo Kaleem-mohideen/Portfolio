@@ -1,0 +1,14 @@
+{% load portfolio_tags %}
+{% if latest_posts %}
+<section class="section writing" id="writing">
+  <div class="container">
+    {% section_heading "Writing" "Notes from recent projects." %}
+    <div class="posts__grid">
+      {% for post in latest_posts %}{% include "blog/partials/post_card.html" %}{% endfor %}
+    </div>
+    <div class="section-footer reveal">
+      <a class="btn btn-ghost" href="{% url 'blog:list' %}">Read all articles</a>
+    </div>
+  </div>
+</section>
+{% endif %}

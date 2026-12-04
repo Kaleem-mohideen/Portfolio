@@ -1,0 +1,16 @@
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <strong>{{ profile.display_name }}</strong>
+      <span>{{ site.tagline }}</span>
+    </div>
+    <ul class="footer__links">
+      {% for link in social_links %}
+        <li>
+          <a href="{{ link.url }}"{% if link.is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ link.label }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+    <p class="footer__note">{{ site.footer_text }}</p>
+  </div>
+</footer>

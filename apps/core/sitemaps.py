@@ -1,0 +1,44 @@
+"""Sitemap definitions for the public pages."""
+from django.contrib.sitemaps import Sitemap
+from django.urls import reverse
+
+from apps.blog.models import Post
+from apps.projects.models import Project
+
+
+class StaticViewSitemap(Sitemap):
+    priority = 0.8
+    changefreq = "monthly"
+
+    def items(self):
+        return ["core:home", "projects:list", "blog:list"]
+
+    def location(self, item):
+        return reverse(item)
+
+
+class ProjectSitemap(Sitemap):
+    priority = 0.6
+
+    def items(self):
+        return Project.objects.filter(is_published=True)
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+class PostSitemap(Sitemap):
+    priority = 0.5
+
+    def items(self):
+        return Post.objects.published()
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
+SITEMAPS = {
+    "static": StaticViewSitemap,
+    "projects": ProjectSitemap,
+    "posts": PostSitemap,
+}

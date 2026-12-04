@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Design tokens
+   The accent colour is driven by --accent-hue, which is set inline on <html>
+   from the "Accent hue" option in the admin (Site settings).
+   ========================================================================== */
+:root {
+  --accent-hue: 200;
+
+  /* Accent family derived from the hue */
+  --accent: hsl(var(--accent-hue) 88% 60%);
+  --accent-strong: hsl(var(--accent-hue) 90% 52%);
+  --accent-soft: hsl(var(--accent-hue) 88% 60% / 0.14);
+  --accent-line: hsl(var(--accent-hue) 88% 60% / 0.38);
+  --accent-2: hsl(calc(var(--accent-hue) + 70) 80% 64%);
+  --on-accent: #06131f;
+
+  /* Typography */
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Type scale (1.250 major third, fluid at the top end) */
+  --step--1: 0.8rem;
+  --step-0: 1rem;
+  --step-1: 1.125rem;
+  --step-2: 1.4rem;
+  --step-3: 1.75rem;
+  --step-4: clamp(2rem, 1.5rem + 2vw, 2.6rem);
+  --step-5: clamp(2.6rem, 1.8rem + 4vw, 4.4rem);
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 7rem;
+
+  /* Shape: one radius for controls, a larger one for panels */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Layout */
+  --container: 1120px;
+  --container-narrow: 720px;
+  --container-wide: 920px;
+  --navbar-height: 68px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 0.8, 0.28, 1);
+  --duration-fast: 160ms;
+  --duration: 320ms;
+  --duration-slow: 700ms;
+}
+
+/* Dark theme (default) */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e1523;
+  --bg-alt: #111a2b;
+  --surface: #151f33;
+  --surface-raised: #1b2740;
+  --border: rgba(160, 182, 220, 0.14);
+  --border-strong: rgba(160, 182, 220, 0.28);
+  --text: #e8eef8;
+  --text-muted: #9aa8c0;
+  --text-faint: #6f7e98;
+  --grid-line: rgba(140, 170, 220, 0.06);
+  --shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.6);
+  --glow: hsl(var(--accent-hue) 88% 60% / 0.16);
+}
+
+/* Light theme */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f6fb;
+  --bg-alt: #eaf0f8;
+  --surface: #ffffff;
+  --surface-raised: #f7f9fd;
+  --border: rgba(20, 40, 80, 0.12);
+  --border-strong: rgba(20, 40, 80, 0.26);
+  --text: #101a2e;
+  --text-muted: #4a5a76;
+  --text-faint: #7a89a3;
+  --grid-line: rgba(20, 60, 120, 0.07);
+  --shadow: 0 18px 36px -24px rgba(20, 40, 90, 0.35);
+  --glow: hsl(var(--accent-hue) 88% 55% / 0.12);
+  --accent: hsl(var(--accent-hue) 88% 40%);
+  --accent-strong: hsl(var(--accent-hue) 90% 34%);
+  --accent-soft: hsl(var(--accent-hue) 88% 45% / 0.1);
+  --accent-line: hsl(var(--accent-hue) 88% 40% / 0.4);
+  --on-accent: #ffffff;
+}

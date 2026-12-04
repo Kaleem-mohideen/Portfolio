@@ -1,0 +1,45 @@
+{% load portfolio_tags %}
+<section class="section experience" id="experience">
+  <div class="container">
+    {% section_heading "Experience" "Roles, responsibilities and the results I'm proudest of." %}
+
+    <ol class="timeline" data-timeline>
+      {% for job in experiences %}
+        <li class="timeline__item reveal{% if job.is_current %} is-current{% endif %}">
+          <span class="timeline__marker" aria-hidden="true"></span>
+          <article class="job">
+            <header class="job__header">
+              <div>
+                <h3 class="job__role">{{ job.role }}</h3>
+                <p class="job__company">
+                  {{ job.company }}
+                  {% if job.client %}<span class="job__client">for {{ job.client }}</span>{% endif %}
+                </p>
+              </div>
+              <div class="job__meta">
+                <span class="job__period">{{ job.period_display }}</span>
+                <span class="job__duration">{{ job.duration_display }} · {{ job.get_employment_type_display }}</span>
+              </div>
+            </header>
+
+            <button class="job__toggle" type="button" aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}">
+              <span class="job__toggle-label">{% if forloop.first %}Hide details{% else %}Show details{% endif %}</span>
+            </button>
+
+            <div class="job__body"{% if not forloop.first %} hidden{% endif %}>
+              {% if job.summary %}<p class="job__summary">{{ job.summary }}</p>{% endif %}
+              <ul class="job__achievements">
+                {% for item in job.achievements.all %}<li>{{ item.text }}</li>{% endfor %}
+              </ul>
+              <ul class="tag-list">
+                {% for tech in job.technologies.all %}<li class="tag">{{ tech.name }}</li>{% endfor %}
+              </ul>
+            </div>
+          </article>
+        </li>
+      {% empty %}
+        <li class="empty-state">No experience added yet.</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>

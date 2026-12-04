@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Experience timeline
+   ========================================================================== */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: var(--space-5);
+  padding-left: var(--space-7);
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background: linear-gradient(var(--accent-line), var(--border) 70%, transparent);
+}
+
+.timeline__item {
+  position: relative;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: calc(-1 * var(--space-7) + 5px);
+  top: 26px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent-line);
+}
+
+.timeline__item.is-current .timeline__marker {
+  background: var(--accent);
+  border-color: var(--accent);
+  animation: pulse-ring 1.8s ease-out infinite;
+}
+
+.job {
+  padding: var(--space-5) var(--space-6);
+  transition: border-color var(--duration) var(--ease);
+}
+
+.job:hover { border-color: var(--border-strong); }
+
+.job__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-5);
+  align-items: flex-start;
+}
+
+.job__role {
+  font-size: var(--step-2);
+  margin-bottom: var(--space-1);
+}
+
+.job__company {
+  margin: 0;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.job__client {
+  margin-left: var(--space-2);
+  padding: 0.1rem 0.6rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.job__meta {
+  text-align: right;
+  flex: none;
+}
+
+.job__period {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.job__duration {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-faint);
+}
+
+.job__toggle {
+  margin-top: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.job__toggle:hover { color: var(--accent-strong); }
+
+.job__body { margin-top: var(--space-4); }
+
+.job__summary {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.job__achievements {
+  display: grid;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.job__achievements li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--text-muted);
+}
+
+.job__achievements li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 8px;
+  height: 2px;
+  background: var(--accent);
+}

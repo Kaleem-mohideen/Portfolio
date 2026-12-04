@@ -1,0 +1,48 @@
+{% load portfolio_tags %}
+<section class="section about" id="about">
+  <div class="container">
+    {% section_heading "About" "Background, approach and what I care about." %}
+
+    <div class="about__grid">
+      <div class="about__portrait reveal">
+        {% if profile.avatar %}
+          <img src="{{ profile.avatar.url }}" alt="Portrait of {{ profile.display_name }}" loading="lazy">
+        {% else %}
+          <div class="avatar-fallback" aria-hidden="true">{{ profile.display_name|initials }}</div>
+        {% endif %}
+        <ul class="about__facts">
+          <li><span>Based in</span>{{ profile.location }}</li>
+          <li><span>Email</span>{{ profile.email }}</li>
+          <li><span>Phone</span>{{ profile.phone }}</li>
+        </ul>
+      </div>
+
+      <div class="about__text reveal">
+        {% for paragraph in profile.about_paragraphs %}
+          <p>{{ paragraph }}</p>
+        {% endfor %}
+        <ul class="social-row">
+          {% for link in social_links %}
+            <li>
+              <a class="social-chip" href="{{ link.url }}"{% if link.is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>
+                <span class="social-chip__glyph" aria-hidden="true">{{ link.glyph }}</span>
+                {{ link.label }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+
+    {% if stats %}
+    <ul class="stats reveal">
+      {% for stat in stats %}
+        <li class="stat">
+          <span class="stat__value"><span class="count" data-count="{{ stat.value }}">0</span>{{ stat.suffix }}</span>
+          <span class="stat__label">{{ stat.label }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+  </div>
+</section>

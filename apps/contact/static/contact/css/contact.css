@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Contact section
+   ========================================================================== */
+.contact__grid {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.contact__info { padding: var(--space-6); }
+.contact__info h3 { font-size: var(--step-1); }
+
+.contact__info ul { display: grid; gap: var(--space-4); margin: var(--space-5) 0; }
+.contact__info li { display: grid; gap: 2px; word-break: break-word; }
+.contact__info li span { font-size: 0.82rem; color: var(--text-faint); }
+.contact__note { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+.contact-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4) var(--space-5);
+  padding: var(--space-6);
+}
+
+.field { display: grid; gap: var(--space-2); align-content: start; }
+.field--wide { grid-column: 1 / -1; }
+.field--trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.field label { font-size: 0.9rem; font-weight: 600; }
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  transition: border-color var(--duration-fast) var(--ease), box-shadow var(--duration-fast) var(--ease);
+}
+
+.field textarea { resize: vertical; min-height: 130px; }
+
+.field input::placeholder,
+.field textarea::placeholder { color: var(--text-faint); }
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.field.has-error input,
+.field.has-error textarea { border-color: #f87171; }
+
+.field__error { margin: 0; min-height: 1.2em; font-size: 0.82rem; color: #f87171; }
+
+.contact-form__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}

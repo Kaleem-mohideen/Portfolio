@@ -1,0 +1,52 @@
+{% load portfolio_tags %}
+<section class="section contact" id="contact">
+  <div class="container">
+    {% section_heading "Contact" "Tell me what you're working on. Messages reach the admin inbox." %}
+
+    <div class="contact__grid">
+      <aside class="contact__info reveal">
+        <h3>Details (sample)</h3>
+        <ul>
+          <li><span>Email</span>{{ profile.email }}</li>
+          <li><span>Phone</span>{{ profile.phone }}</li>
+          <li><span>Location</span>{{ profile.location }}</li>
+        </ul>
+        <p class="contact__note">{{ profile.availability_note }}</p>
+      </aside>
+
+      <form class="contact-form reveal" id="contact-form" method="post" action="{% url 'contact:send' %}" novalidate>
+        {% csrf_token %}
+        <div class="field">
+          <label for="id_name">Name</label>
+          <input type="text" id="id_name" name="name" placeholder="Your name" autocomplete="name" required maxlength="80">
+          <p class="field__error" data-error-for="name"></p>
+        </div>
+        <div class="field">
+          <label for="id_email">Email</label>
+          <input type="email" id="id_email" name="email" placeholder="you@example.com" autocomplete="email" required>
+          <p class="field__error" data-error-for="email"></p>
+        </div>
+        <div class="field field--wide">
+          <label for="id_subject">Subject</label>
+          <input type="text" id="id_subject" name="subject" placeholder="What is this about?" maxlength="140">
+          <p class="field__error" data-error-for="subject"></p>
+        </div>
+        <div class="field field--wide">
+          <label for="id_message">Message</label>
+          <textarea id="id_message" name="message" rows="5" placeholder="Tell me about your project" required maxlength="3000"></textarea>
+          <p class="field__error" data-error-for="message"></p>
+        </div>
+        <div class="field field--trap" aria-hidden="true">
+          <label for="id_website">Leave this empty</label>
+          <input type="text" id="id_website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="contact-form__footer field--wide">
+          <p class="field__error" data-error-for="__all__"></p>
+          <button class="btn btn-primary" type="submit" data-submit>
+            <span class="btn__label">Send message</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

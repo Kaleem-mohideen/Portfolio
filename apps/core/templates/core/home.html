@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block body_class %}page-home{% endblock %}
+
+{% block content %}
+  {% include "profiles/partials/hero.html" %}
+  {% include "profiles/partials/about.html" %}
+  {% if site.show_services %}{% include "services/partials/services.html" %}{% endif %}
+  {% include "experience/partials/timeline.html" %}
+  {% include "projects/partials/projects.html" %}
+  {% include "skills/partials/skills.html" %}
+  {% include "education/partials/education.html" %}
+  {% if site.show_testimonials %}{% include "testimonials/partials/testimonials.html" %}{% endif %}
+  {% if site.show_blog %}{% include "blog/partials/latest.html" %}{% endif %}
+  {% include "contact/partials/contact.html" %}
+{% endblock %}

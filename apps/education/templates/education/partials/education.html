@@ -1,0 +1,44 @@
+{% load portfolio_tags %}
+<section class="section education" id="education">
+  <div class="container">
+    {% section_heading "Education & certificates" "Formal study and short courses." %}
+
+    <div class="education__grid">
+      <div class="education__list">
+        <h3 class="subheading">Education</h3>
+        {% for item in education_items %}
+          <article class="edu-card reveal">
+            <div class="edu-card__top">
+              <h4>{{ item.qualification }}{% if item.field_of_study %} <span>in {{ item.field_of_study }}</span>{% endif %}</h4>
+              <span class="edu-card__period">{{ item.period_display }}</span>
+            </div>
+            <p class="edu-card__school">{{ item.institution }}</p>
+            {% if item.grade %}<p class="edu-card__grade">{{ item.grade }}</p>{% endif %}
+            {% if item.description %}<p class="edu-card__desc">{{ item.description }}</p>{% endif %}
+          </article>
+        {% empty %}
+          <p class="empty-state">No education entries yet.</p>
+        {% endfor %}
+      </div>
+
+      <div class="education__certs">
+        <h3 class="subheading">Certificates</h3>
+        <ul class="cert-list">
+          {% for cert in certificates %}
+            <li class="cert reveal">
+              <div>
+                <p class="cert__title">{{ cert.title }}</p>
+                <p class="cert__issuer">{{ cert.issuer }}{% if cert.issued_on %} · {{ cert.issued_on|date:"M Y" }}{% endif %}</p>
+              </div>
+              {% if cert.credential_url %}
+                <a class="cert__link" href="{{ cert.credential_url }}" aria-label="View credential for {{ cert.title }}">View</a>
+              {% endif %}
+            </li>
+          {% empty %}
+            <li class="empty-state">No certificates yet.</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

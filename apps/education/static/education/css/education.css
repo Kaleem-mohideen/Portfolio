@@ -1,0 +1,76 @@
+/* ==========================================================================
+   Education and certificates
+   ========================================================================== */
+.education__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-7);
+}
+
+.education__list {
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+
+.edu-card { padding: var(--space-5) var(--space-6); }
+
+.edu-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-4);
+}
+
+.edu-card h4 { margin: 0; }
+.edu-card h4 span { font-weight: 500; color: var(--text-muted); }
+
+.edu-card__period { font-size: 0.88rem; color: var(--text-faint); white-space: nowrap; }
+.edu-card__school { margin: var(--space-2) 0 0; color: var(--text-muted); }
+
+.edu-card__grade {
+  display: inline-block;
+  margin: var(--space-3) 0 0;
+  padding: 0.1rem 0.7rem;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.edu-card__desc { margin: var(--space-3) 0 0; font-size: 0.93rem; color: var(--text-muted); }
+
+.cert-list {
+  display: grid;
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.cert {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--border);
+}
+
+.cert:last-child { border-bottom: 0; }
+
+.cert__title { margin: 0; font-weight: 600; }
+.cert__issuer { margin: 0; font-size: 0.85rem; color: var(--text-faint); }
+
+.cert__link {
+  flex: none;
+  padding: 0.25rem 0.8rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.cert__link:hover { border-color: var(--accent); color: var(--accent); }
